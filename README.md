@@ -68,5 +68,3 @@ talimatlarınıza göre düzenleyin; eşikler ayarlanabilir değerlerdir, bir ku
 GNU Affero General Public License v3.0 (`LICENSE`). Uygulama PyMuPDF (AGPL-3.0) kullanır. Üçüncü taraf bileşenler ve
 lisansları: [`LISANSLAR.md`](LISANSLAR.md). Ayrıntılı kullanım: [`KULLANIM_KILAVUZU.md`](KULLANIM_KILAVUZU.md).
 
----
-Staj projesi olarak geliştirildi.
