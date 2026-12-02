@@ -1,0 +1,1322 @@
+{
+ "catalog_version": "2026.11-5",
+ "catalog_date": "2026-11-23",
+ "references": {
+  "TA100": {
+   "title": "Örnek teknik resim talimatı",
+   "revision": "1",
+   "date": "",
+   "pages": 0,
+   "sha256": ""
+  },
+  "TA200": {
+   "title": "Örnek tolerans ve kaplama talimatı",
+   "revision": "1",
+   "date": "",
+   "pages": 0,
+   "sha256": ""
+  }
+ },
+ "settings": {
+  "min_font_pt": 4.5,
+  "min_font_ratio": 0.6,
+  "layout_tolerance_pt": 0.6,
+  "pixel_diff_threshold": 48,
+  "pixel_diff_max_ratio": 2e-05,
+  "ocr_min_conf": 45,
+  "ocr_error_min_conf": 90,
+  "overflow": {
+   "tolerance_mm": 0.3,
+   "cluster_gap_pt": 8.0,
+   "raster_dpi": 100,
+   "raster_confident_mm": 1.0,
+   "strip_template_max_mm": 6.0,
+   "raster_t3_min_mm": 5.0,
+   "severity": {
+    "bilgi_kaybi": "MAJOR",
+    "okunurluk": "MAJOR",
+    "cerceve": "MINOR",
+    "konum": "MINOR"
+   },
+   "_not": "Kullanıcı şartı / ayarlanabilir uygulama varsayımı; kurum standardı değildir. Tolerans sentetik testlerle (tests/test_10_overflow.py) belirlendi."
+  },
+  "conversion": {
+   "fields": [
+    "PARCA_NO",
+    "MALZEME",
+    "REFERANS",
+    "PARCA_ADI"
+   ],
+   "identity_fields": [
+    "CIZEN",
+    "KONTROL",
+    "ONAY",
+    "TARIH"
+   ],
+   "part_no_regex": "^TR\\d{3}-[A-Z]\\d{2}-\\d{5}(R[A-Z])?(_\\d{2})?$",
+   "material_part_no_digits": 8,
+   "min_font_pt": 4.0,
+   "change_types": [
+    "Kod/isim dönüşümü",
+    "Teknik değişiklik"
+   ],
+   "code_change_requires_revision": false,
+   "_not": "Kullanıcı şartı (ek prompt B): dönüştürülebilir alanlar, kimlik alanları, PARCA NO biçimi (TA100 örneği TR002-P00-00222RA ve _01 dummy eki; parça numaralandırma prosedürü projede yok, uymayan değer yalnız uyarı), MALZEME'de 8+ haneli sayı parça numarası sayılır (varsayım), yazı küçültme alt sınırı kurum standardı değildir. Kod/isim dönüşümü parça resminde revizyon gerektirmez (kullanıcı kararı 2026-11-23); teknik değişiklik TA100 ve'a göre revizyon gerektirir."
+  }
+ },
+ "template_profile": {
+  "id": "standart-antet-sablon-v1",
+  "status": "kullanıcı şartı/şablon",
+  "basis": "TA100 Resim.02 ve Resim.04 yerleşim düzeni; öğe listesi insan doğrulaması bekliyor",
+  "elements": [
+   "Çerçeve şeridindeki bölge harfleri ve numaraları",
+   "Çerçeve şeridindeki mülkiyet notu",
+   "Logo",
+   "Antet çizgileri"
+  ],
+  "zone_label_regex": "^[A-H]$|^[1-9]$|^1[0-6]$",
+  "frame_rule": "Çerçeve iç sınırı: kenarlara yakın uzun çizgilerden kapalı en küçük büyük dikdörtgen; bölge işaretleri dışında kalmalı"
+ },
+ "severity_overrides": {},
+ "logo_texts": [],
+ "display_redactions": {
+  "FRM ": "firma ",
+  "FRM": "firma"
+ },
+ "supplier_names": [
+  "TEDARIKCI1",
+  "TEDARIKCI2",
+  "TEDARIKCI3",
+  "TEDARIKCI4",
+  "TEDARIKCI5",
+  "TEDARIKCI6",
+  "TEDARIKCI7",
+  "TEDARIKCI8",
+  "TEDARIKCI9",
+  "TEDARIKCI10",
+  "TEDARIKCI11",
+  "TEDARIKCI12",
+  "TEDARIKCI13",
+  "TEDARIKCI14"
+ ],
+ "protected_terms": [
+  "iLVL",
+  "TEDARIKCI1",
+  "TEDARIKCI2",
+  "TEDARIKCI3",
+  "TEBS",
+  "ABS",
+  "EBS",
+  "ECAS",
+  "BPW",
+  "SAF",
+  "TEDARIKCI8",
+  "M8",
+  "M10",
+  "M12",
+  "M16",
+  "M20",
+  "DIN",
+  "ISO",
+  "EN"
+ ],
+ "notes_lines": [
+  "(*) İle Belirtilen Ölçüler Kritik Ölçülerdir.",
+  "Genel Toleranslar, Tork Tablosu, Yüzey Kaplama Kodları ve Sınıfları İçin TA200 Nolu Talimatı Dikkate Alınız."
+ ],
+ "material_grades_known": [
+  "S235JR",
+  "S355J2",
+  "S355J0"
+ ],
+ "material_grades_basis": "TA200 (EN 10025-2); S355J2/S355J0 görsel tablodan yerel OCR ile, S235JR kullanıcı şartından",
+ "coating_known": {
+  "YK01": "Sıcak daldırma galvaniz (TA200)",
+  "YK02": "Sıcak daldırma galvaniz (TA200)",
+  "YK04": "Farklı kaplama satırı (TA200)"
+ },
+ "coating_legacy_examples": {
+  "YK004": "TA100 Resim.01 örneğinde görülen gösterim; TA200 tablosunda bu biçim yok"
+ },
+ "non_metal_keywords": [
+  "KAUÇUK",
+  "KAUCUK",
+  "EPDM",
+  "NBR",
+  "PLASTİK",
+  "PLASTIK",
+  "POLİAMİD",
+  "POLIAMID",
+  "PA6",
+  "PE",
+  "PP",
+  "PVC",
+  "POLİÜRETAN",
+  "POLIURETAN",
+  "PU",
+  "SİLİKON",
+  "SILIKON",
+  "KEÇE",
+  "KECE",
+  "AHŞAP",
+  "AHSAP",
+  "CAM"
+ ],
+ "non_sheet_keywords": [
+  "BORU",
+  "PROFİL",
+  "PROFIL",
+  "LAMA",
+  "MİL",
+  "MIL",
+  "KUTU",
+  "NPU",
+  "NPI",
+  "HEA",
+  "HEB",
+  "IPE",
+  "TUBE",
+  "PIPE"
+ ],
+ "rules": [
+  {
+   "id": "R-TB-01",
+   "title": "Standart alt antet bulunmalı",
+   "basis": "TA100 Resim.01 madde 14",
+   "applies_to": [
+    "P00",
+    "K00",
+    "S00",
+    "A00"
+   ],
+   "evidence": "Etiket konumları ve hücre çizgileri",
+   "method": "Etiket + tablo çizgisi + komşuluk",
+   "severity": "MAJOR",
+   "user_requirement": false,
+   "criteria": [
+    14
+   ]
+  },
+  {
+   "id": "R-TB-02",
+   "title": "Firma logosu antette bulunmalı",
+   "basis": "TA100 Resim.01; madde 14",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Antet içinde etiketsiz logo hücresi/görseli",
+   "method": "Görsel/vektör yoğunluğu",
+   "severity": "MAJOR",
+   "user_requirement": false,
+   "criteria": [
+    14
+   ]
+  },
+  {
+   "id": "R-TB-03",
+   "title": "Birinci açı izdüşüm simgesi",
+   "basis": "TA100",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Antetteki simge",
+   "method": "Vektör eğri / Hough daire",
+   "severity": "MINOR",
+   "user_requirement": false,
+   "criteria": [
+    14
+   ]
+  },
+  {
+   "id": "R-TB-04",
+   "title": "Ölçü birimi (mm) ifadesi",
+   "basis": "TA100",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Antetteki 'mm' ifadesi",
+   "method": "Metin",
+   "severity": "MINOR",
+   "user_requirement": false,
+   "criteria": [
+    14
+   ]
+  },
+  {
+   "id": "R-TB-05",
+   "title": "Şablonda zorunlu alan bulunamadı",
+   "basis": "TA100; madde 17–25",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Etiket",
+   "method": "Etiket arama",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": false,
+   "criteria": [
+    17
+   ]
+  },
+  {
+   "id": "R-ID-01",
+   "title": "PARCA NO dosya adıyla birebir aynı olmalı",
+   "basis": "TA100 madde 2; kullanıcı şartı (ham karşılaştırma)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Antet PARCA NO + dosya adı (son .pdf hariç)",
+   "method": "Ham dize eşitliği",
+   "severity": "KRİTİK",
+   "user_requirement": true,
+   "criteria": [
+    2
+   ]
+  },
+  {
+   "id": "R-ID-02",
+   "title": "Revizyon eki (RA, RB…) eksik",
+   "basis": "TA100; madde 32",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Dosya adı eki ve antet parça no sonu",
+   "method": "Ek karşılaştırması",
+   "severity": "KRİTİK",
+   "user_requirement": false,
+   "criteria": [
+    2,
+    32
+   ]
+  },
+  {
+   "id": "R-ID-03",
+   "title": "Sağ üst revizyon bloğu ile kimlik çelişkisi",
+   "basis": "TA100; madde 32–34",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Revizyon bloğundaki son harf",
+   "method": "Karşılaştırma",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": false,
+   "criteria": [
+    32,
+    33
+   ]
+  },
+  {
+   "id": "R-ID-04",
+   "title": "Birleşik belgede iç parça kimliği doğrulanmalı",
+   "basis": "Kullanıcı şartı (Bölüm 2)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Sayfa antedindeki PARCA NO",
+   "method": "Sayfa grubu",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": true,
+   "criteria": [
+    2
+   ]
+  },
+  {
+   "id": "R-ID-05",
+   "title": "Revizyon RZ sonrası yeni kod gerekir",
+   "basis": "TA100",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Revizyon harfi",
+   "method": "Dizi kontrolü",
+   "severity": "MAJOR",
+   "user_requirement": false,
+   "criteria": [
+    32
+   ]
+  },
+  {
+   "id": "R-MF-01",
+   "title": "Zorunlu alan boş / geçersiz yer tutucu",
+   "basis": "TA100; madde 17–25",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Hücre değeri ve görüntü",
+   "method": "Metin + mürekkep",
+   "severity": "MAJOR",
+   "user_requirement": false,
+   "criteria": [
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "R-MF-02",
+   "title": "PARCA NO boş",
+   "basis": "TA100 madde 2",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Hücre",
+   "method": "Metin + mürekkep",
+   "severity": "KRİTİK",
+   "user_requirement": false,
+   "criteria": [
+    2
+   ]
+  },
+  {
+   "id": "R-MF-03",
+   "title": "BOYUT boş",
+   "basis": "Kullanıcı şartı (seviye)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Hücre",
+   "method": "Metin + mürekkep",
+   "severity": "MINOR",
+   "user_requirement": true,
+   "criteria": [
+    24
+   ]
+  },
+  {
+   "id": "R-MF-04",
+   "title": "Değer okunamadı",
+   "basis": "Kullanıcı şartı (Bölüm 3)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Yakın plan görüntü",
+   "method": "OCR güveni",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": true,
+   "criteria": []
+  },
+  {
+   "id": "R-TY-01",
+   "title": "P00 parça resminde MALZEME ve EBATLAR zorunlu ('---' yeterli değil)",
+   "basis": "Kullanıcı şartı; TA100",
+   "applies_to": [
+    "P00"
+   ],
+   "evidence": "Hücre",
+   "method": "Değer/yer tutucu",
+   "severity": "MAJOR",
+   "user_requirement": true,
+   "criteria": [
+    3,
+    19
+   ]
+  },
+  {
+   "id": "R-TY-02",
+   "title": "Montaj (K00/S00) ve A00'da izinli boşluk / '---'",
+   "basis": "TA100 (montaj); A00 için kullanıcı şartı",
+   "applies_to": [
+    "K00",
+    "S00",
+    "A00"
+   ],
+   "evidence": "Hücre",
+   "method": "İstisna",
+   "severity": null,
+   "status": "Bilgi",
+   "user_requirement": true,
+   "criteria": [
+    3
+   ]
+  },
+  {
+   "id": "R-TY-03",
+   "title": "Sayfa türü belirlenemedi; P00 kuralı varsayılmadı",
+   "basis": "Kullanıcı şartı (Bölüm 4)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Parça kodu",
+   "method": "Kod segmenti",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": true,
+   "criteria": []
+  },
+  {
+   "id": "R-SA-01",
+   "title": "YUZEY ALANI boşluğu değerlendirilmez",
+   "basis": "Kullanıcı istisnası",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "-",
+   "method": "İstisna",
+   "severity": null,
+   "status": "Bilgi",
+   "user_requirement": true,
+   "criteria": []
+  },
+  {
+   "id": "R-CT-01",
+   "title": "Boya/kaplama boşluğu: hiçbir durumda KRİTİK değil",
+   "basis": "Kullanıcı şartı; TA100",
+   "applies_to": [
+    "P00"
+   ],
+   "evidence": "Hücre",
+   "method": "İstisna + doğrulama",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": true,
+   "criteria": [
+    15
+   ]
+  },
+  {
+   "id": "R-CT-02",
+   "title": "Kaplama kodu TA200 tablosuyla uyumlu olmalı",
+   "basis": "TA200",
+   "applies_to": [
+    "P00"
+   ],
+   "evidence": "Kod + açıklama",
+   "method": "Tablo eşleşmesi (sıfır silinmeden)",
+   "severity": "MAJOR",
+   "user_requirement": false,
+   "criteria": [
+    15
+   ]
+  },
+  {
+   "id": "R-CT-03",
+   "title": "Eski/örnek kaplama gösterimi (ör. YK004) — kaynak farkı",
+   "basis": "TA100 Resim.01 ↔ TA200",
+   "applies_to": [
+    "P00"
+   ],
+   "evidence": "Kod",
+   "method": "Kaynak farkı",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": false,
+   "criteria": [
+    15
+   ]
+  },
+  {
+   "id": "R-NT-01",
+   "title": "NOTLAR 1. satır (kritik ölçü notu)",
+   "basis": "TA100 Resim.01",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "NOTLAR hücresi",
+   "method": "Satır bazında bulanık eşleşme",
+   "severity": "MAJOR",
+   "user_requirement": false,
+   "criteria": [
+    14
+   ]
+  },
+  {
+   "id": "R-NT-02",
+   "title": "NOTLAR 2. satır (TA200 atfı)",
+   "basis": "TA100 Resim.01; madde 15",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "NOTLAR hücresi",
+   "method": "Satır bazında bulanık eşleşme",
+   "severity": "MAJOR",
+   "user_requirement": false,
+   "criteria": [
+    15
+   ]
+  },
+  {
+   "id": "R-NT-03",
+   "title": "NOTLAR yazım farkı",
+   "basis": "TA100",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "NOTLAR hücresi",
+   "method": "Karakter farkı",
+   "severity": "MINOR",
+   "user_requirement": false,
+   "criteria": [
+    14
+   ]
+  },
+  {
+   "id": "R-TL-01",
+   "title": "Tolerans kutusunda TA200 atfı",
+   "basis": "TA200; TA100 madde 15",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "TOLERANS hücresi",
+   "method": "Metin",
+   "severity": "MAJOR",
+   "user_requirement": false,
+   "criteria": [
+    15
+   ]
+  },
+  {
+   "id": "R-MT-01",
+   "title": "Malzeme kalite kodu eksik (ör. S355J)",
+   "basis": "TA200; TA100 madde 3",
+   "applies_to": [
+    "P00"
+   ],
+   "evidence": "MALZEME hücresi ve yakın plan",
+   "method": "EN 10025-2 kalıbı",
+   "severity": "KRİTİK",
+   "user_requirement": false,
+   "criteria": [
+    3
+   ]
+  },
+  {
+   "id": "R-MT-02",
+   "title": "MALZEME hücresinde üretici adı/açıklama",
+   "basis": "Kullanıcı şartı; TA100 madde 3",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "MALZEME hücresi",
+   "method": "Sözlük",
+   "severity": "MAJOR",
+   "user_requirement": true,
+   "criteria": [
+    3
+   ]
+  },
+  {
+   "id": "R-MT-03",
+   "title": "Malzeme son karakteri okunamadı / belirsiz",
+   "basis": "Kullanıcı şartı",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Yakın plan",
+   "method": "Görüntü",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": true,
+   "criteria": [
+    3
+   ]
+  },
+  {
+   "id": "R-MT-04",
+   "title": "Metal dışı malzeme özellikleri",
+   "basis": "TA100",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "MALZEME hücresi",
+   "method": "İnsan doğrulaması",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": false,
+   "criteria": [
+    3
+   ]
+  },
+  {
+   "id": "R-DT-01",
+   "title": "TARIH GG.AA.YYYY biçiminde olmalı",
+   "basis": "Kullanıcı şartı (biçim)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "TARIH hücresi",
+   "method": "Kalıp",
+   "severity": "MINOR",
+   "user_requirement": true,
+   "criteria": [
+    20
+   ]
+  },
+  {
+   "id": "R-DT-02",
+   "title": "TARIH takvimde geçerli olmalı",
+   "basis": "Kullanıcı şartı",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "TARIH hücresi",
+   "method": "Takvim",
+   "severity": "MAJOR",
+   "user_requirement": true,
+   "criteria": [
+    20
+   ]
+  },
+  {
+   "id": "R-DM-01",
+   "title": "EBATLAR ayracı küçük 'x'",
+   "basis": "Kullanıcı şartı (biçim)",
+   "applies_to": [
+    "P00"
+   ],
+   "evidence": "EBATLAR hücresi",
+   "method": "Kalıp",
+   "severity": "MINOR",
+   "user_requirement": true,
+   "criteria": [
+    19
+   ]
+  },
+  {
+   "id": "R-DM-02",
+   "title": "EBATLAR sonunda 'mm' olmamalı",
+   "basis": "Kullanıcı şartı (biçim)",
+   "applies_to": [
+    "P00"
+   ],
+   "evidence": "EBATLAR hücresi",
+   "method": "Kalıp",
+   "severity": "MINOR",
+   "user_requirement": true,
+   "criteria": [
+    19
+   ]
+  },
+  {
+   "id": "R-DM-03",
+   "title": "EBATLAR ilk değer kalınlık olmalı",
+   "basis": "Kullanıcı şartı",
+   "applies_to": [
+    "P00"
+   ],
+   "evidence": "Resimdeki kalınlık ifadesi (t=…)",
+   "method": "Kanıt karşılaştırması",
+   "severity": "MINOR",
+   "user_requirement": true,
+   "criteria": [
+    19
+   ]
+  },
+  {
+   "id": "R-SC-01",
+   "title": "Antet ölçeği ana görünüşle çelişiyor",
+   "basis": "TA100 madde 10",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Görünüş başlığı + ölçü/çizgi oranı",
+   "method": "İki kanıt",
+   "severity": "KRİTİK",
+   "user_requirement": false,
+   "criteria": [
+    10
+   ]
+  },
+  {
+   "id": "R-SC-02",
+   "title": "Ölçek ilişkisi belirsiz",
+   "basis": "TA100 madde 10",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Görünüş başlıkları",
+   "method": "Tek kanıt",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": false,
+   "criteria": [
+    10
+   ]
+  },
+  {
+   "id": "R-SC-03",
+   "title": "OLCEK biçimi (1:n / n:1)",
+   "basis": "TA100",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "OLCEK hücresi",
+   "method": "Kalıp",
+   "severity": "MINOR",
+   "user_requirement": false,
+   "criteria": [
+    10
+   ]
+  },
+  {
+   "id": "R-PG-01",
+   "title": "SAYFA sıra/toplamı çizim sayfalarıyla uyumlu olmalı",
+   "basis": "TA100",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "SAYFA hücresi + belge sayfaları",
+   "method": "Sayım",
+   "severity": "MAJOR",
+   "user_requirement": false,
+   "criteria": [
+    22
+   ]
+  },
+  {
+   "id": "R-SZ-01",
+   "title": "BOYUT kâğıt formatıyla uyumlu olmalı",
+   "basis": "TA100",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "BOYUT hücresi + sayfa ölçüsü",
+   "method": "Ölçü",
+   "severity": "MINOR",
+   "user_requirement": false,
+   "criteria": [
+    24
+   ]
+  },
+  {
+   "id": "R-SP-01",
+   "title": "Yazım/harf/noktalama",
+   "basis": "Kullanıcı şartı",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Alan sözlüğü + görüntü",
+   "method": "Kurallar",
+   "severity": "MINOR",
+   "user_requirement": true,
+   "criteria": [
+    18
+   ]
+  },
+  {
+   "id": "R-SP-02",
+   "title": "OCR karakter belirsizliği (I/İ/ı/i, 0/O, 2/Z)",
+   "basis": "Kullanıcı şartı",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Yakın plan",
+   "method": "OCR",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": true,
+   "criteria": []
+  },
+  {
+   "id": "R-LY-01",
+   "title": "Taşma",
+   "basis": "Kullanıcı şartı (Bölüm 5)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Glif kutusu ↔ hücre iç sınırı",
+   "method": "Geometri + piksel",
+   "severity": "MAJOR",
+   "user_requirement": true,
+   "criteria": [
+    17
+   ]
+  },
+  {
+   "id": "R-LY-02",
+   "title": "Kesilme",
+   "basis": "Kullanıcı şartı (Bölüm 5)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Metin katmanı ↔ görünen mürekkep",
+   "method": "Piksel",
+   "severity": "MAJOR",
+   "user_requirement": true,
+   "criteria": [
+    17
+   ]
+  },
+  {
+   "id": "R-LY-03",
+   "title": "Çakışma (yazı/çerçeve harfi/tedarikçi bloğu)",
+   "basis": "Kullanıcı şartı (Bölüm 5)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Glif kutuları kesişimi",
+   "method": "Geometri",
+   "severity": "MAJOR",
+   "user_requirement": true,
+   "criteria": [
+    17
+   ]
+  },
+  {
+   "id": "R-LY-04",
+   "title": "Küçük punto (uygulama eşiği, ayarlanabilir)",
+   "basis": "Kullanıcı şartı; eşik kurum standardı değildir",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Yazı yüksekliği",
+   "method": "Ölçü",
+   "severity": "MINOR",
+   "user_requirement": true,
+   "criteria": [
+    17
+   ]
+  },
+  {
+   "id": "R-PT-01",
+   "title": "Standart antet beklenen çizimde antet yok",
+   "basis": "Kullanıcı şartı (Bölüm 2)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Dosya adı kodu + sayfa",
+   "method": "Bölge arama",
+   "severity": "MAJOR",
+   "user_requirement": true,
+   "criteria": [
+    14
+   ]
+  },
+  {
+   "id": "R-PT-02",
+   "title": "Sayfa türü belirsiz",
+   "basis": "Kullanıcı şartı (Bölüm 2)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Sayfa içeriği",
+   "method": "Sınıflama",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": true,
+   "criteria": []
+  },
+  {
+   "id": "R-BM-01",
+   "title": "Montaj resminde parça listesi (BOM) bulunamadı",
+   "basis": "TA100; madde 27",
+   "applies_to": [
+    "K00",
+    "S00"
+   ],
+   "evidence": "BOM başlığı",
+   "method": "Bölge arama",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": false,
+   "criteria": [
+    27
+   ]
+  },
+  {
+   "id": "R-OV-01",
+   "title": "Çizim alanı: sayfa/kırpma kutusu dışına taşma (T1)",
+   "basis": "TA100 madde 14; ek prompt A.3",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Öğe kutusu, kesilen miktar (mm)",
+   "method": "Vektör/piksel sınır karşılaştırması",
+   "severity": "MAJOR",
+   "user_requirement": true,
+   "criteria": [
+    14
+   ]
+  },
+  {
+   "id": "R-OV-02",
+   "title": "Çizim alanı: çerçeve iç sınırı dışına taşma (T2)",
+   "basis": "TA100 madde 14; ek prompt A.3",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Çerçeve sınırı, aşma miktarı (mm)",
+   "method": "Vektör/piksel sınır karşılaştırması",
+   "severity": "MINOR",
+   "user_requirement": true,
+   "criteria": [
+    14
+   ]
+  },
+  {
+   "id": "R-OV-03",
+   "title": "Çizim alanı: antet/revizyon bloğu/BOM/NOTLAR bölgesine giriş (T3)",
+   "basis": "TA100 madde 14, 29, 33; ek prompt A.3",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Bölge sınırı ve kesişen çizgi",
+   "method": "Geometri kesişimi (vektör); taranmış sayfada bölge sınırından içeri piksel izi, dıştaki bileşen ≥ raster_t3_min_mm (varsayım)",
+   "severity": "MAJOR",
+   "user_requirement": true,
+   "criteria": [
+    14,
+    29,
+    33
+   ]
+  },
+  {
+   "id": "R-OV-04",
+   "title": "Çizim alanı: ölçü yazısı/not geometri veya başka yazıyla çakışıyor (T4)",
+   "basis": "TA100 madde 5; ek prompt A.3",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Kesişen mürekkep (kutu kesişimi yetmez)",
+   "method": "Çizgi–glif kesişimi",
+   "severity": "MAJOR",
+   "user_requirement": true,
+   "criteria": [
+    5
+   ]
+  },
+  {
+   "id": "R-OV-05",
+   "title": "Çizim alanı: kırpılmış (yarım görünen) öğe (T5)",
+   "basis": "TA100 madde 14; ek prompt A.3",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Metin katmanında olup görüntüde olmayan glifler",
+   "method": "Piksel",
+   "severity": "MAJOR",
+   "user_requirement": true,
+   "criteria": [
+    14
+   ]
+  },
+  {
+   "id": "R-OV-06",
+   "title": "Çizim alanı: opak dolgu altında maskelenmiş içerik (T6)",
+   "basis": "Ek prompt A.2–A.4 (kullanıcı şartı)",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Maske ve altında kalan içerik (çizim sırası)",
+   "method": "Çizim sırası (seqno)",
+   "severity": null,
+   "status": "Doğrulanması gerekiyor",
+   "user_requirement": true,
+   "criteria": []
+  },
+  {
+   "id": "R-PS-01",
+   "title": "Parça listesi (BOM) antedin üstünde ve sağ altta olmalı",
+   "basis": "TA100 madde 29",
+   "applies_to": [
+    "K00",
+    "S00",
+    "*"
+   ],
+   "evidence": "BOM ve antet bölgeleri",
+   "method": "Konum",
+   "severity": "MINOR",
+   "user_requirement": false,
+   "criteria": [
+    29
+   ]
+  },
+  {
+   "id": "R-PS-02",
+   "title": "Revizyon bloğu sağ üst köşede olmalı",
+   "basis": "TA100 madde 33",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Revizyon bloğu bölgesi",
+   "method": "Konum",
+   "severity": "MINOR",
+   "user_requirement": false,
+   "criteria": [
+    33
+   ]
+  },
+  {
+   "id": "R-EK-01",
+   "title": "E/K işareti LS129/ekip lideri verisi olmadan atanmaz",
+   "basis": "Kullanıcı şartı",
+   "applies_to": [
+    "*"
+   ],
+   "evidence": "Harici kayıt",
+   "method": "-",
+   "severity": null,
+   "status": "Bilgi",
+   "user_requirement": true,
+   "criteria": []
+  }
+ ],
+ "criteria_groups": [
+  {
+   "range": [
+    2,
+    3
+   ],
+   "topic": "Kimlik ve malzeme",
+   "check": "PDF'den denetlenir",
+   "rules": [
+    "R-ID-01",
+    "R-ID-02",
+    "R-MT-01",
+    "R-MT-02",
+    "R-TY-01"
+   ],
+   "source": "kullanıcı eşlemesi"
+  },
+  {
+   "range": [
+    10,
+    10
+   ],
+   "topic": "Görünüş adı ve ölçeği",
+   "check": "PDF'den denetlenir",
+   "rules": [
+    "R-SC-01",
+    "R-SC-02",
+    "R-SC-03"
+   ],
+   "note": "İlişki belirsizse insan doğrulaması",
+   "source": "kullanıcı eşlemesi"
+  },
+  {
+   "range": [
+    14,
+    15
+   ],
+   "topic": "Standart antet ve TA200",
+   "check": "PDF'den denetlenir",
+   "rules": [
+    "R-TB-01",
+    "R-TB-02",
+    "R-NT-01",
+    "R-NT-02",
+    "R-TL-01",
+    "R-CT-02"
+   ],
+   "source": "kullanıcı eşlemesi"
+  },
+  {
+   "range": [
+    17,
+    25
+   ],
+   "topic": "Antet bilgileri",
+   "check": "PDF'den denetlenir",
+   "rules": [
+    "R-MF-01",
+    "R-DT-01",
+    "R-DT-02",
+    "R-PG-01",
+    "R-SZ-01",
+    "R-LY-01"
+   ],
+   "note": "Madde 21: ilk çizen/kontrol/onay kimliği editörde korunur; gerçek onay tarihi harici kayıt ister",
+   "source": "kullanıcı eşlemesi"
+  },
+  {
+   "range": [
+    27,
+    31
+   ],
+   "topic": "Parça listesi (BOM)",
+   "check": "Harici kaynak gerekir",
+   "external": "SAP BOM kaydı (miktar, kalem, malzeme no)",
+   "rules": [
+    "R-BM-01"
+   ],
+   "note": "PDF'de BOM bölgesi yalnız bulunur ve gösterilir",
+   "source": "kullanıcı eşlemesi"
+  },
+  {
+   "range": [
+    32,
+    34
+   ],
+   "topic": "Revizyon",
+   "check": "PDF'den denetlenir",
+   "rules": [
+    "R-ID-02",
+    "R-ID-03",
+    "R-ID-05"
+   ],
+   "note": "Revizyonun gerçek nedeni/yayın kaydı harici kayıt ister",
+   "source": "kullanıcı eşlemesi"
+  },
+  {
+   "range": [
+    5,
+    5
+   ],
+   "topic": "Ölçü çizgileri geometri üzerinde gösterilmez",
+   "check": "PDF'den denetlenir",
+   "rules": [
+    "R-OV-04"
+   ],
+   "note": "Kanıtlanabilen kısım: ölçü yazısı/not geometri çizgisiyle çakışması; tasarım yargısı insan doğrulaması gerekir",
+   "source": "ek prompt Bölüm A"
+  },
+  {
+   "range": [
+    14,
+    14
+   ],
+   "topic": "Standart antet ve resmin çerçeve içinde görünümü",
+   "check": "PDF'den denetlenir",
+   "rules": [
+    "R-TB-01",
+    "R-TB-02",
+    "R-OV-01",
+    "R-OV-02",
+    "R-OV-03",
+    "R-OV-05"
+   ],
+   "note": "Çerçeve içinde kalma PDF'den; 'yeterli estetik görünüm' yargısı insan doğrulaması gerekir",
+   "source": "ek prompt Bölüm A"
+  },
+  {
+   "range": [
+    29,
+    29
+   ],
+   "topic": "BOM antedin üstünde ve sağ altta",
+   "check": "PDF'den denetlenir",
+   "rules": [
+    "R-PS-01",
+    "R-OV-03"
+   ],
+   "note": "Konum PDF'den; BOM içeriği/miktarı SAP kaydı ister",
+   "external": "SAP BOM kaydı (içerik)",
+   "source": "ek prompt Bölüm A"
+  },
+  {
+   "range": [
+    33,
+    33
+   ],
+   "topic": "Revizyon bloğu sağ üst köşede",
+   "check": "PDF'den denetlenir",
+   "rules": [
+    "R-PS-02",
+    "R-ID-03"
+   ],
+   "note": "Konum PDF'den; revizyonun gerçek kaydı harici kayıt ister",
+   "source": "ek prompt Bölüm A"
+  },
+  {
+   "range": [
+    35,
+    38
+   ],
+   "topic": "3B model ve referans",
+   "check": "Harici kaynak gerekir",
+   "external": "CAD/PDM 3B model, montaj bağlantıları, referans dosyaları",
+   "rules": [],
+   "source": "kullanıcı eşlemesi"
+  }
+ ],
+ "criteria_keyword_classes": [
+  {
+   "check": "Harici kaynak gerekir",
+   "keywords": [
+    "SAP",
+    "ERP",
+    "3D",
+    "3B",
+    "MODEL",
+    "STEP",
+    "PDM",
+    "LS129",
+    "EKIP LIDER",
+    "KUTUPHANE",
+    "SOLIDWORKS",
+    "CAD"
+   ],
+   "external": "Harici kayıt (SAP/CAD/PDM/LS129)"
+  },
+  {
+   "check": "PDF'den denetlenir",
+   "keywords": [
+    "ANTET",
+    "PARCA NO",
+    "DOSYA ADI",
+    "OLCEK",
+    "NOT",
+    "SAYFA",
+    "BOYUT",
+    "MALZEME",
+    "KAPLAMA",
+    "TARIH",
+    "CIZEN",
+    "REVIZYON"
+   ]
+  },
+  {
+   "check": "İnsan doğrulaması gerekir",
+   "keywords": [
+    "GORUNUS",
+    "KESIT",
+    "OLCU",
+    "TOLERANS",
+    "KAYNAK",
+    "YETERLI",
+    "UYGUN",
+    "ANLASILIR",
+    "SEMBOL",
+    "DETAY"
+   ]
+  }
+ ],
+ "external_checks": [
+  {
+   "topic": "SAP BOM miktarı",
+   "record": "SAP üretim ağacı (BOM) kaydı",
+   "criteria": [
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "topic": "3B modelde kırık bağlantı",
+   "record": "CAD/PDM montaj ve referans durumu",
+   "criteria": [
+    35,
+    36,
+    37,
+    38
+   ]
+  },
+  {
+   "topic": "LS129 sınıfı / E-K işareti",
+   "record": "LS129 listesi veya ekip lideri onayı",
+   "criteria": []
+  },
+  {
+   "topic": "Gerçek tasarım onayı / yayın tarihi",
+   "record": "Onay iş akışı kaydı (PDM/ECO)",
+   "criteria": [
+    20,
+    21
+   ]
+  },
+  {
+   "topic": "Fiziksel ürün / kaynak muayenesi",
+   "record": "TA200 kapsamında muayene raporu; PDF'den çıkarılamaz",
+   "criteria": []
+  }
+ ]
+}

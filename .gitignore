@@ -1,0 +1,24 @@
+# ortam ve derleme
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+K-Antet_Kurulum/
+kurulum/K-Antet_build.iss
+kurulum/K-Antet_sinama.iss
+logs/
+work/
+artifacts/ui/*
+!artifacts/ui/referans/
+
+# şirket talimatları ve talimat metni içeren yerel çıkarım: depoya girmez
+TA100*.pdf
+TA200*.pdf
+catalog/reference_extract.json
+
+# yerel ayarlar
+.claude/settings.local.json
+
+# süperpowers plan çalışma alanı (geçici)
+.superpowers/

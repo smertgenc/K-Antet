@@ -1,0 +1,24 @@
+K-Antet — teknik resim antet denetimi
+
+Gerekenler: Windows 10 veya 11, 64 bit (Intel/AMD). Başka program kurmanız gerekmez.
+
+KURULUM
+  1. K-Antet_Setup.exe dosyasına çift tıklayın.
+  2. Windows yönetici izni ister (kurulum bütün kullanıcılara, Program Files klasörüne yapılır).
+  3. Sihirbazı izleyin; isterseniz "Masaüstü simgesi oluştur" kutusunu işaretleyin.
+  4. Kurulum bitince K-Antet Başlat menüsünde (ve seçtiyseniz masaüstünde) bulunur.
+     Referans talimatlar (TA100, TA200), kod dönüşüm şablonu ve kullanım kılavuzu da kurulur.
+
+"Windows bilgisayarınızı korudu" uyarısı çıkarsa kurulum programı imzasız olduğu içindir:
+  Ek bilgi -> Yine de çalıştır (kurum politikası izin veriyorsa).
+
+KALDIRMA
+  Ayarlar -> Uygulamalar -> Yüklü uygulamalar -> K-Antet -> Kaldır.
+  Ayarlarınız (%APPDATA%\AntetKontrol) ve ürettiğiniz çıktılar silinmez.
+
+SINAMA (isteğe bağlı)
+  Komut isteminde: "C:\Program Files\K-Antet\K-Antet.exe" --kendini-sina %TEMP%\sonuc.txt
+  sonuc.txt dosyasının sonunda "SONUÇ: BAŞARILI" yazmalıdır.
+
+Ayrıntılı anlatım: Başlat menüsü -> K-Antet Kullanım Kılavuzu
+Dosya bütünlüğü: SHA256SUMS.txt
